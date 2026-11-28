@@ -20,9 +20,7 @@ const LOGO = [
 
 const INFO: Array<Row> = [
   { label: "name", value: [{ text: "marko marinović" }] },
-  { label: "role", value: [{ text: "software engineer in fintech, AI and blockchain" }] },
-  { label: "now", value: [{ text: "lead software engineer & co-founder @ " }, { text: "blank", cls: "acc" }] },
-  { value: [{ text: "staff engineer @ " }, { text: "lisk", cls: "acc" }] },
+  { label: "role", value: [{ text: "lead software engineer & co-founder @ " }, { text: "blank", cls: "acc" }] },
   { label: "building", value: [{ text: "AI-native fintech with swarms of agents" }] },
   { label: "stack", value: [{ text: "typescript · effect · react · next.js" }] },
   { value: [{ text: "c# · solidity · postgres · aws" }] },
