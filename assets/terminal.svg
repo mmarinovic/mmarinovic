@@ -75,7 +75,7 @@ text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#c9d1d9
 <text x="262" y="122" class="show slide" style="animation-delay:1.80s"><tspan class="dim">───────────</tspan></text>
 <g class="show slide" style="animation-delay:1.87s"><text x="262" y="146" class="k">name</text><text x="346" y="146"><tspan class="o">marko marinović</tspan></text></g>
 <g class="show slide" style="animation-delay:1.94s"><text x="262" y="170" class="k">role</text><text x="346" y="170"><tspan class="o">software engineer in fintech, AI and blockchain</tspan></text></g>
-<g class="show slide" style="animation-delay:2.01s"><text x="262" y="194" class="k">now</text><text x="346" y="194"><tspan class="o">lead engineer &amp; co-founder @ </tspan><tspan class="acc">blank</tspan></text></g>
+<g class="show slide" style="animation-delay:2.01s"><text x="262" y="194" class="k">now</text><text x="346" y="194"><tspan class="o">lead software engineer &amp; co-founder @ </tspan><tspan class="acc">blank</tspan></text></g>
 <g class="show slide" style="animation-delay:2.08s"><text x="346" y="218"><tspan class="o">staff engineer @ </tspan><tspan class="acc">lisk</tspan></text></g>
 <g class="show slide" style="animation-delay:2.15s"><text x="262" y="242" class="k">building</text><text x="346" y="242"><tspan class="o">AI-native fintech with swarms of agents</tspan></text></g>
 <g class="show slide" style="animation-delay:2.22s"><text x="262" y="266" class="k">stack</text><text x="346" y="266"><tspan class="o">typescript · effect · react · next.js</tspan></text></g>
