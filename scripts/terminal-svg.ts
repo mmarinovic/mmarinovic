@@ -29,7 +29,7 @@ const INFO: Array<Row> = [
   { label: "web", value: [{ text: "markomarinovic.com", cls: "acc" }] }
 ]
 
-const SWATCHES = ["#ff7b72", "#ffa657", "#e3b341", "#3fb950", "#39c5cf", "#58a6ff", "#bc8cff", "#f778ba"]
+const SWATCHES = ["#ffffff", "#e0e0e0", "#c2c2c2", "#a3a3a3", "#858585", "#666666", "#484848", "#2e2e2e"]
 
 const W = 820, LEFT = 24, CHAR = 8.43, TOP = 64
 const CELL = 22, GAP = 3
@@ -86,30 +86,23 @@ const cursorX = LEFT + 4 * CHAR + 2
 const H = lastY + 22
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami — Marko Marinović, software engineer in fintech, AI and blockchain">
-<defs>
-<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="${LEFT}" y1="${logoTop}" x2="${LEFT + LOGO[0].length * CELL}" y2="${logoTop + LOGO.length * CELL}">
-<stop offset="0" stop-color="#ff7b72"/><stop offset=".5" stop-color="#d2a8ff"/><stop offset="1" stop-color="#58a6ff"/>
-</linearGradient>
-<radialGradient id="glow" cx=".2" cy=".45" r=".5"><stop offset="0" stop-color="#d2a8ff" stop-opacity=".09"/><stop offset="1" stop-color="#d2a8ff" stop-opacity="0"/></radialGradient>
-</defs>
 <style>
-text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#c9d1d9}
+text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#d4d4d4}
 .show,.c tspan,.px{opacity:0;animation:in .01s ease forwards}
 .slide{animation:slide .25s ease-out forwards}
-.px{fill:url(#g);animation:pop .3s ease-out forwards;transform-box:fill-box;transform-origin:center}
-.p{fill:#3fb950} .d{fill:#58a6ff} .c{fill:#e6edf3;font-weight:600} .o{fill:#c9d1d9} .k{fill:#d2a8ff;font-weight:600}
-.acc{fill:#79c0ff} .ok{fill:#3fb950} .dim{fill:#6e7681} .b{font-weight:700}
-.t{font:12px ui-monospace,Menlo,monospace;fill:#7d8590}
-.cur{fill:#e6edf3;opacity:0;animation:in 0s ${t.toFixed(2)}s forwards,blink 1s steps(1) ${t.toFixed(2)}s infinite}
+.px{fill:#fff;animation:pop .3s ease-out forwards;transform-box:fill-box;transform-origin:center}
+.p{fill:#fff} .d{fill:#a3a3a3} .c{fill:#fff;font-weight:600} .o{fill:#f2f2f2} .k{fill:#a3a3a3}
+.acc,.ok{fill:#fff;font-weight:700} .dim{fill:#8a8a8a} .b{font-weight:700}
+.t{font:12px ui-monospace,Menlo,monospace;fill:#a3a3a3}
+.cur{fill:#fff;opacity:0;animation:in 0s ${t.toFixed(2)}s forwards,blink 1s steps(1) ${t.toFixed(2)}s infinite}
 @keyframes in{to{opacity:1}}
 @keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
 </style>
-<rect width="${W}" height="${H}" rx="10" fill="#0d1117" stroke="#30363d"/>
-<rect width="${W}" height="${H}" rx="10" fill="url(#glow)"/>
-<rect width="${W}" height="34" rx="10" fill="#161b22"/><rect y="24" width="${W}" height="10" fill="#161b22"/>
-<circle cx="20" cy="17" r="6" fill="#ff5f57"/><circle cx="40" cy="17" r="6" fill="#febc2e"/><circle cx="60" cy="17" r="6" fill="#28c840"/>
+<rect width="${W}" height="${H}" rx="10" fill="#0a0a0a" stroke="#3a3a3a"/>
+<rect width="${W}" height="34" rx="10" fill="#1c1c1c"/><rect y="24" width="${W}" height="10" fill="#1c1c1c"/>
+<circle cx="20" cy="17" r="6" fill="#f2f2f2"/><circle cx="40" cy="17" r="6" fill="#a3a3a3"/><circle cx="60" cy="17" r="6" fill="#5c5c5c"/>
 <text class="t" x="${W / 2}" y="21" text-anchor="middle">marko@blank: ~</text>
 ${out[0]}
 ${logo.join("\n")}
