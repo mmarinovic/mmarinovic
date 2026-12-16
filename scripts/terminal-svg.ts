@@ -24,8 +24,6 @@ const INFO: Array<Row> = [
   { label: "building", value: [{ text: "AI-native fintech with swarms of agents" }] },
   { label: "stack", value: [{ text: "typescript · effect · react · next.js" }] },
   { value: [{ text: "c# · solidity · postgres · aws" }] },
-  { label: "uptime", value: [{ text: "multiple marathons" }] },
-  { label: "crypto", value: [{ text: "still cool", cls: "ok" }] },
   { label: "web", value: [{ text: "markomarinovic.com", cls: "acc" }] }
 ]
 
@@ -92,7 +90,7 @@ text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#d4d4d4
 .slide{animation:slide .25s ease-out forwards}
 .px{fill:#fff;animation:pop .3s ease-out forwards;transform-box:fill-box;transform-origin:center}
 .p{fill:#fff} .d{fill:#a3a3a3} .c{fill:#fff;font-weight:600} .o{fill:#f2f2f2} .k{fill:#a3a3a3}
-.acc,.ok{fill:#fff;font-weight:700} .dim{fill:#8a8a8a} .b{font-weight:700}
+.acc{fill:#fff;font-weight:700} .dim{fill:#8a8a8a} .b{font-weight:700}
 .t{font:12px ui-monospace,Menlo,monospace;fill:#a3a3a3}
 .cur{fill:#fff;opacity:0;animation:in 0s ${t.toFixed(2)}s forwards,blink 1s steps(1) ${t.toFixed(2)}s infinite}
 @keyframes in{to{opacity:1}}
