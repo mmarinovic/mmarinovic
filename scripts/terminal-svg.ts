@@ -1,6 +1,6 @@
 // Renders assets/terminal.svg: an animated terminal for the GitHub profile.
 // `whoami` types out, then a neofetch-style card prints: pixel logo on the left, facts on the right.
-// Edit LOGO or INFO, then run: node scripts/terminal-svg.ts
+// Edit LOGO, NAME or INFO, then run: node scripts/terminal-svg.ts
 import { writeFileSync } from "node:fs"
 
 type Span = { text: string; cls?: string }
@@ -18,12 +18,11 @@ const LOGO = [
   "##.....##"
 ]
 
+const NAME = "Marko Marinović"
+
 const INFO: Array<Row> = [
-  { label: "name", value: [{ text: "marko marinović" }] },
   { label: "role", value: [{ text: "lead software engineer & co-founder @ " }, { text: "blank", cls: "acc" }] },
-  { label: "building", value: [{ text: "AI-native fintech with swarms of agents" }] },
-  { label: "stack", value: [{ text: "typescript · effect · react · next.js" }] },
-  { value: [{ text: "c# · solidity · postgres · aws" }] },
+  { label: "currently", value: [{ text: "building in the fintech space" }] },
   { label: "web", value: [{ text: "markomarinovic.com", cls: "acc" }] }
 ]
 
@@ -47,7 +46,7 @@ let t = START + 0.3 + CMD.length * TYPE + 0.45
 
 // 2. The logo sweeps in diagonally while the card prints line by line.
 const cardTop = TOP + 26
-const logoTop = cardTop + 40
+const logoTop = cardTop + 6
 const logo: Array<string> = []
 LOGO.forEach((row, r) =>
   [...row].forEach((cell, c) => {
@@ -56,14 +55,15 @@ LOGO.forEach((row, r) =>
   })
 )
 
-let y = cardTop + 12
+const cardHeight = ROW * (INFO.length + 2)
+let y = logoTop + (LOGO.length * CELL - cardHeight) / 2 + 12
 const card: Array<string> = []
 const line = (body: string, x = INFO_X) => {
   card.push(`<text x="${x}" y="${y}" class="show slide" style="${at(t)}">${body}</text>`)
 }
-line(`<tspan class="acc b">marko</tspan><tspan class="dim">@</tspan><tspan class="acc b">blank</tspan>`)
+line(`<tspan class="acc b">${NAME}</tspan>`)
 t += 0.07; y += ROW - 4
-line(`<tspan class="dim">${"─".repeat(11)}</tspan>`)
+line(`<tspan class="dim">${"─".repeat(NAME.length)}</tspan>`)
 t += 0.07; y += ROW
 for (const row of INFO) {
   const value = row.value.map((s) => `<tspan class="${s.cls ?? "o"}">${esc(s.text)}</tspan>`).join("")
@@ -83,7 +83,7 @@ out.push(prompt(t, lastY))
 const cursorX = LEFT + 4 * CHAR + 2
 const H = lastY + 22
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami — Marko Marinović, software engineer in fintech, AI and blockchain">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami — ${NAME}, lead software engineer, building in the fintech space">
 <style>
 text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#d4d4d4}
 .show,.c tspan,.px{opacity:0;animation:in .01s ease forwards}
@@ -101,7 +101,7 @@ text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#d4d4d4
 <rect width="${W}" height="${H}" rx="10" fill="#0a0a0a" stroke="#3a3a3a"/>
 <rect width="${W}" height="34" rx="10" fill="#1c1c1c"/><rect y="24" width="${W}" height="10" fill="#1c1c1c"/>
 <circle cx="20" cy="17" r="6" fill="#f2f2f2"/><circle cx="40" cy="17" r="6" fill="#a3a3a3"/><circle cx="60" cy="17" r="6" fill="#5c5c5c"/>
-<text class="t" x="${W / 2}" y="21" text-anchor="middle">marko@blank: ~</text>
+<text class="t" x="${W / 2}" y="21" text-anchor="middle">${NAME}</text>
 ${out[0]}
 ${logo.join("\n")}
 ${card.join("\n")}
